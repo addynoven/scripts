@@ -23,8 +23,6 @@ LOG_FILE="/home/neon/scripts/daily_push.log"
 
 # 1) Check if we've already run today
 today=$(date +%Y-%m-%d)
-
-# If today's date is found in the log, we skip
 if grep -q "$today" "$LOG_FILE" 2>/dev/null; then
     echo "Already ran today. Exiting."
     exit 0
@@ -35,7 +33,7 @@ FOLDER_TO_MOVE=$(ls -v "$SOURCE_FOLDER" 2>/dev/null | head -n 1)
 
 # 3) If there are no folders left, log and exit
 if [ -z "$FOLDER_TO_MOVE" ]; then
-    echo "$(date): No folders left in '$SOURCE_FOLDER' to move." >> "$LOG_FILE"
+    echo "$(date +%Y-%m-%d): No folders left in '$SOURCE_FOLDER' to move." >> "$LOG_FILE"
     exit 0
 fi
 
@@ -51,4 +49,4 @@ git push
 cd - >/dev/null 2>&1
 
 # 6) Log today's run
-echo "$(date): Moved '$FOLDER_TO_MOVE'." >> "$LOG_FILE"
+echo "$(date +%Y-%m-%d): Moved '$FOLDER_TO_MOVE'." >> "$LOG_FILE"
