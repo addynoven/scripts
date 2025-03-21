@@ -45,7 +45,7 @@ echo "Moved folder '$FOLDER_TO_MOVE' from '$SOURCE_FOLDER' to '$TARGET_FOLDER'."
 cd "$GIT_REPO_PATH" || exit 1
 git add "$FOLDER_TO_MOVE"
 git commit -m "Add $FOLDER_TO_MOVE on $(date)"
-git push
+git push --force origin main
 cd - >/dev/null 2>&1
 
 # 6) Log today's run
